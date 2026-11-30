@@ -1,0 +1,18 @@
+services:
+  manabill:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/data
+      # Optional: add your Sarvam AI key to enable voice (STT + TTS).
+      # Manual billing works without it.
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+    volumes:
+      - manabill-data:/data
+    restart: unless-stopped
+
+volumes:
+  manabill-data:
